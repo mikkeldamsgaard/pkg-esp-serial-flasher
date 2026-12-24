@@ -79,8 +79,8 @@ class Protocol:
     return response_bytes
 
   spi_set_data_lengths_ chip/ChipConfig mosi_bits/int miso_bits/int:
-    if mosi_bits>0: write_register chip.mosi_dlen mosi_bits-1
-    if miso_bits>0: write_register chip.miso_dlen miso_bits-1
+    if mosi_bits>0: write_register chip.mosi_dlen mosi_bits - 1
+    if miso_bits>0: write_register chip.miso_dlen miso_bits - 1
 
   spi_set_data_lengths_8266_ chip/ChipConfig mosi_bits/int miso_bits/int:
     mosi_mask := (mosi_bits == 0) ? 0 : mosi_bits - 1
@@ -128,9 +128,10 @@ class Protocol:
       write_register chip.cmd SPI_CMD_USR_
 
       trials := 10
-      while --trials>0:
+      while trials > 0:
         cmd_reg := read_register chip.cmd
         if cmd_reg & SPI_CMD_USR_ == 0: break
+        trials--
 
       if trials == 0: throw "TIMEOUT"
 
