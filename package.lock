@@ -1,12 +1,44 @@
+sdk: ^2.0.0-alpha.199
 prefixes:
-  packing: pkg-binary-packing
-  slip: pkg-slip
+  packing: github.com/mikkeldamsgaard/pkg-binary-packing-1
+  slip: github.com/mikkeldamsgaard/pkg-slip-1
 packages:
-  pkg-binary-packing:
+  github.com/mikkeldamsgaard/pkg-binary-packing-1:
+    hash: d9b9f3ee9d743a4a9e784bccf797c87454b29c2c
     url: github.com/mikkeldamsgaard/pkg-binary-packing
-    version: 1.0.0
-    hash: ed261c992297972f51ba8f682c4292f34b52819b
-  pkg-slip:
+    version: 1.2.0
+  github.com/mikkeldamsgaard/pkg-slip-1:
+    hash: 33eeabedcf573bbc434be4070450defd9ceabad4
+    prefixes:
+      test: github.com/mikkeldamsgaard/pkg-test-1
     url: github.com/mikkeldamsgaard/pkg-slip
-    version: 1.0.1
-    hash: 51a7ff15b9f481392818651c8256d9e610ccbff4
+    version: 1.0.3
+  github.com/mikkeldamsgaard/pkg-test-1:
+    hash: 77903612139a85c3f3e4e71cfd82de3013af72dc
+    prefixes:
+      cli: github.com/toitlang/pkg-cli-1
+      host: github.com/toitlang/pkg-host-1
+      tar: github.com/toitlang/pkg-tar-1
+    url: github.com/mikkeldamsgaard/pkg-test
+    version: 1.1.0
+  github.com/toitlang/pkg-cli-1:
+    hash: 73c8aabb60a6f5f304566a1e781d7b025aa17e9b
+    prefixes:
+      fs: github.com/toitlang/pkg-fs-2
+      host: github.com/toitlang/pkg-host-1
+    url: github.com/toitlang/pkg-cli
+    version: 1.8.0
+  github.com/toitlang/pkg-fs-2:
+    hash: 60836d4500317af2093d59d50c117d612c33f1fa
+    prefixes:
+      host: github.com/toitlang/pkg-host-1
+    url: github.com/toitlang/pkg-fs
+    version: 2.3.1
+  github.com/toitlang/pkg-host-1:
+    hash: b78cdacd971ad50ecb1d82844b32a5f27402038e
+    url: github.com/toitlang/pkg-host
+    version: 1.22.0
+  github.com/toitlang/pkg-tar-1:
+    hash: 01fd3a4a19e0d6fdde8f4fe58be9995f0fe316cc
+    url: github.com/toitlang/pkg-tar
+    version: 1.3.0
